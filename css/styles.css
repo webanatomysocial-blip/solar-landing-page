@@ -226,6 +226,28 @@ img {
     background-color: rgba(255, 255, 255, 0.2);
     transition: all 0.3s ease;
 }
+.btn-icon-visit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #01153c;
+    color: white;
+    transition: all 0.3s ease;
+}
+.btn-icon-2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #01153c;
+    color: white;
+    transition: all 0.3s ease;
+}
 
 .btn-primary {
     background-color: rgb(240, 20, 60);
@@ -238,8 +260,8 @@ img {
 }
 
 .btn-outline {
-    background-color: transparent;
-    color: var(--color-white);
+    background-color: white;
+    color: #01153c;
     border: 1.5px solid rgba(255, 255, 255, 0.35);
 }
 
@@ -249,8 +271,8 @@ img {
 
 .btn-primary:hover,
 .btn-outline:hover {
-    background-color: white;
-    color: #01153c;
+    background-color: #01153c;
+    color: white;
     border-color: white;
     transform: translateY(-2px);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
@@ -1364,7 +1386,8 @@ img {
 
 /* CTA Feature Card */
 .cta-feature-card {
-    background-color: rgb(240, 20, 60); /* matching the button red */
+    background-color: #01153c
+;
     border: none;
     position: relative;
     overflow: hidden;
@@ -1382,7 +1405,7 @@ img {
 
 .cta-feature-card h3 {
     color: #ffffff;
-    font-size: 26px;
+    font-size: 18px;
     font-weight: 500;
     line-height: 1.35;
     margin-bottom: 30px;
@@ -1390,8 +1413,31 @@ img {
 }
 
 .btn-dark {
+    background-color: white;
+    color: #111111;
+    border-radius: 30px;
+    padding: 14px 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+}
+
+.btn-dark:hover {
     background-color: #111111;
-    color: #ffffff;
+    color: white;
+    border: 1px solid white;
+    transform: translateY(-2px);
+}
+.btn-white {
+    background-color: #ffffff;
+    color: #000000;
     border-radius: 30px;
     padding: 14px 28px;
     display: inline-flex;
@@ -1561,18 +1607,18 @@ img {
 =========================== */
 
 .testimonial-card {
-    height: 380px;
+    /* height: 380px; */
     min-height: auto;
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 
-    background: #ffffff;
+    background: #FCFBF8;
 
     border-radius: 22px;
 
-    padding: 28px;
+    padding: 12px;
 
     box-shadow:
         0 2px 8px rgba(20, 20, 20, .03),
@@ -1590,19 +1636,27 @@ img {
     font-size: 16px;
     letter-spacing: 4px;
     line-height: 1;
-    margin-bottom: 34px;
+    margin-bottom: 0;
+    background: #ffffff;
+    padding: 24px 24px 16px 24px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
 }
 
 .testimonial-card p {
     margin: 0;
 
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.6;
     font-weight: 500;
 
     color: #1B1B1B;
 
     flex: 1;
+    background: #ffffff;
+    padding: 10px 20px 30px 20px;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
 }
 
 .testimonial-author {
@@ -1610,7 +1664,9 @@ img {
     align-items: center;
     gap: 16px;
 
-    margin-top: 36px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    padding: 0 24px;
 }
 .author-details {
     display: flex;
@@ -1618,7 +1674,7 @@ img {
 }
 
 .author-details strong {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
     color: #202020;
     line-height: 1.1;
@@ -1659,9 +1715,9 @@ img {
 }
 
 .asset-title {
-    font-size: 42px;
-    font-weight: 600;
-    line-height: 1.15;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.1em;
     color: var(--color-navy);
     margin-bottom: 24px;
 }
@@ -1674,10 +1730,16 @@ img {
 }
 
 .asset-btn {
+    background-color: #01153c !important; 
     padding: 18px 36px;
     font-size: 17px;
     font-weight: 600;
     border-radius: 50px;
+}
+
+.asset-btn:hover {
+    background-color: #ffffff !important; 
+    color: #01153c !important;
 }
 
 /* Visual */
@@ -1806,6 +1868,10 @@ img {
 }
 
 /* Newsletter */
+.footer-newsletter {
+    display: none;
+}
+
 .footer-newsletter h4 {
     color: white;
     margin-bottom: 20px;
@@ -2135,10 +2201,12 @@ img {
     width: max-content;
     gap: 28px;
     animation: marquee-left 30s linear infinite;
+    background-color: white;
 }
 
 .marquee-right {
     animation: marquee-right 30s linear infinite;
+    background-color: white;
 }
 
 @keyframes marquee-left {
