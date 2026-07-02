@@ -2284,12 +2284,20 @@ img {
     }
     .testimonial-card {
         width: 100%;
-        height: 260px;
-        min-height: auto;
-        padding: 24px;
+        height: 100%;
+        min-height: 280px;
+        padding: 8px;
+    }
+    .stars {
+        padding: 20px 20px 12px 20px;
     }
     .testimonial-card p {
-        font-size: 16px;
+        font-size: 15px;
+        padding: 0 20px 20px 20px;
+    }
+    .testimonial-author {
+        padding: 0 20px;
+        margin-top: 12px;
     }
     .author-img {
         width: 48px;
