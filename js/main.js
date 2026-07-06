@@ -5,13 +5,28 @@ document.getElementById('copyright-year').textContent = new Date().getFullYear()
 
 // Header scroll effect
 const header = document.getElementById('header');
+let lastScrollY = window.scrollY;
 
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 10) {
+    const currentScrollY = window.scrollY;
+
+    // Apply scrolled style when past the top
+    if (currentScrollY > 10) {
         header.classList.add('header-scrolled');
     } else {
         header.classList.remove('header-scrolled');
     }
+
+    // Hide header when scrolling down, show when scrolling up
+    if (currentScrollY > lastScrollY && currentScrollY > 80) {
+        // Scrolling down
+        header.classList.add('header-hidden');
+    } else {
+        // Scrolling up (or near the top)
+        header.classList.remove('header-hidden');
+    }
+
+    lastScrollY = currentScrollY;
 });
 
 // Scroll Spy — highlight the active nav link based on visible section
@@ -65,12 +80,36 @@ document.querySelectorAll('.nav-link').forEach(link => {
 });
 
 
-// Commercial Process JavaScript
+// Mobile Menu Toggle
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+
+function closeMobileMenu() {
+    mobileNavDrawer.classList.remove('open');
+    if (mobileMenuBtn) mobileMenuBtn.querySelector('span').textContent = '+';
+}
+
+if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileNavDrawer.classList.toggle('open');
+        mobileMenuBtn.querySelector('span').textContent = isOpen ? '×' : '+';
+    });
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', (e) => {
+    if (mobileNavDrawer && !mobileNavDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+        closeMobileMenu();
+    }
+});
+
+
+
 gsap.registerPlugin(ScrollTrigger);
 
 let mm = gsap.matchMedia();
 
-mm.add("(min-width: 769px)", () => {
+// GSAP animations run on all screen sizes
     // Function to dynamically calculate the top and height of the progress line
     // so it starts exactly at the center of step 1's icon and ends at step 5's icon
     function alignProgressLine() {
@@ -201,7 +240,7 @@ mm.add("(min-width: 769px)", () => {
         alignProgressLine();
         activateStep(1);
     }, 100);
-});
+// End of process GSAP animation
 
 // Solar Calculator Logic
 function calculateSolar() {
@@ -311,7 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    window.location.href = 'thank-you.html';
+                    window.location.href = 'https://solar.zenithenergy.com/commercial-solar-installation/thank-you';
                 } else {
                     alert('Error: ' + data.message);
                 }
