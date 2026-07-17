@@ -132,7 +132,7 @@ try {
     if (!empty($replyToEmail)) {
         $headers .= "Reply-To: {$replyToEmail}\r\n";
     }
-
+    
     $toEmailString = implode(', ', $toEmails);
     if (mail($toEmailString, $subject, $htmlBody, $headers)) {
         echo json_encode(["success" => true, "message" => "Email sent via fallback."]);

@@ -1,5 +1,24 @@
 // Zenith Energy - Main JavaScript
 
+// Zapier Webhook URL (used by all forms)
+
+const ZAPIER_WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/25199000/4u9l874/';
+
+// Helper: send FormData to Zapier
+// Uses mode:'no-cors' + URLSearchParams to avoid CORS preflight (which Zapier doesn't support)
+function sendToZapier(formData, extraData) {
+    const params = new URLSearchParams();
+    formData.forEach((value, key) => params.append(key, value));
+    if (extraData) {
+        Object.entries(extraData).forEach(([key, value]) => params.append(key, value));
+    }
+    return fetch(ZAPIER_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: params
+    }).catch(err => console.error('Error sending to Zapier:', err));
+}
+
 // Set dynamic copyright year
 document.getElementById('copyright-year').textContent = new Date().getFullYear();
 
@@ -310,31 +329,36 @@ function calculateSolar() {
     document.getElementById('resultTotalSavings').textContent = parseFloat(totalSavings25Years).toLocaleString('en-IN', { maximumFractionDigits: 2 });
     document.getElementById('resultCO2Avoided').textContent = parseFloat(co2Avoided).toLocaleString('en-IN', { maximumFractionDigits: 1 });
 
-    // Send email with form data
+    // Send email and Zapier webhook with form data
     const solarForm = document.getElementById('solar-calculator-form');
     if (solarForm) {
         const formData = new FormData(solarForm);
-        // Add calculated results to formData for the email
+        // Add calculated results to formData
         formData.append('estimatedSystemSizeKW', systemKW.toFixed(2));
         formData.append('estimatedInstallationCost', installationCost.toFixed(2));
         formData.append('estimatedPaybackPeriodYears', (Math.floor((paybackPeriod / 12) * 10) / 10));
         formData.append('totalSavings25Years', parseFloat(totalSavings25Years).toFixed(2));
-        
+
+        // Send to existing email API
         fetch('api/send-email.php', {
             method: 'POST',
             body: formData
         }).catch(err => console.error('Error sending solar form data:', err));
+
+        // Send to Zapier via shared helper
+        sendToZapier(formData);
     }
 
     // Ensure it's flex for centering
     document.getElementById('results').style.display = 'flex';
 }
 
+
 // Add event listener for consultation form
 document.addEventListener('DOMContentLoaded', () => {
     const consultationForm = document.getElementById('consultation-form');
     if (consultationForm) {
-        consultationForm.addEventListener('submit', function(e) {
+        consultationForm.addEventListener('submit', async function(e) {
             e.preventDefault();
             
             const submitBtn = this.querySelector('button[type="submit"]');
@@ -343,6 +367,10 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.disabled = true;
 
             const formData = new FormData(this);
+
+            // Send to Zapier first and wait for it before redirecting
+            await sendToZapier(formData);
+
             fetch('api/send-email.php', {
                 method: 'POST',
                 body: formData
@@ -365,6 +393,23 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // Newsletter forms — send to Zapier on submit
+    document.querySelectorAll('.newsletter-form').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            sendToZapier(formData, { formType: 'Newsletter Subscribe' });
+            this.reset();
+            const btn = this.querySelector('button[type="submit"]');
+            if (btn) {
+                const orig = btn.textContent;
+                btn.textContent = 'Subscribed!';
+                btn.disabled = true;
+                setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3000);
+            }
+        });
+    });
 });
 
 // Initialize Testimonial Swiper
